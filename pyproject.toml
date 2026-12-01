@@ -2,7 +2,7 @@
 name = "ass_parser"
 version = "1.0"
 description = "Parse ASS subtitle format."
-authors = ["Marcin Kurczewski <dash@wind.garden>"]
+authors = ["Laura Kurczewska <dash@bad.pink>"]
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/bubblesub/ass_parser"
