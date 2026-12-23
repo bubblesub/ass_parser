@@ -1,4 +1,5 @@
 """AssBaseTabularSection definition."""
+
 from collections.abc import Iterable, MutableSequence
 from typing import Generic, TypeVar
 
@@ -55,7 +56,7 @@ class AssBaseTabularSection(
                 raise CorruptAssLineError(
                     line_num, line, f"expected {len(field_names)} values"
                 )
-            item = dict(zip(field_names, field_values))
+            item = dict(zip(field_names, field_values, strict=True))
             try:
                 self.consume_ass_table_row(item_type, item)
             except (ValueError, IndexError) as exc:

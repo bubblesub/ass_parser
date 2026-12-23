@@ -1,6 +1,6 @@
 """Tests for the ObservableObjectMixin class."""
+
 from dataclasses import dataclass
-from typing import Type
 from unittest.mock import Mock
 
 import pytest
@@ -26,7 +26,7 @@ class DummyDataclassObject(ObservableObjectMixin):
 
 
 @pytest.mark.parametrize("cls", [DummyObject, DummyDataclassObject])
-def test_property_change_emits_change_event(cls: Type[DummyObject]) -> None:
+def test_property_change_emits_change_event(cls: type[DummyObject]) -> None:
     """Test that basic property changing emits a change event."""
     subscriber = Mock()
     obj = cls(count=1, name="test")
@@ -36,7 +36,7 @@ def test_property_change_emits_change_event(cls: Type[DummyObject]) -> None:
 
 
 @pytest.mark.parametrize("cls", [DummyObject, DummyDataclassObject])
-def test_throttling_property_updates(cls: Type[DummyObject]) -> None:
+def test_throttling_property_updates(cls: type[DummyObject]) -> None:
     """Test begin_update() and end_update() behavior."""
     subscriber = Mock()
     obj = cls(count=1, name="test")

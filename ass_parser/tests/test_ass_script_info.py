@@ -1,4 +1,5 @@
 """Tests for the AssScriptInfo class."""
+
 from unittest.mock import Mock
 
 from ass_parser import AssScriptInfo

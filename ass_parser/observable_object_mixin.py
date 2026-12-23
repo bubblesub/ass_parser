@@ -1,6 +1,7 @@
 """ObservableObjectMixin definition."""
+
 from dataclasses import dataclass
-from typing import Any, Callable, TypeVar
+from typing import Any, TypeVar
 
 from ass_parser.observable import Event, Observable
 
@@ -38,7 +39,10 @@ class ObservableObjectMixin:
                 super().__setattr__(prop, new_value)
             else:
                 if new_value != old_value:
-                    self._setattr_impl(prop, new_value)
+                    if self._throttled:
+                        self._setattr_throttled(prop, new_value)
+                    else:
+                        self._setattr_normal(prop, new_value)
 
     def _setattr_normal(self, prop: str, new_value: Any) -> None:
         """Regular implementation of attribute setter.
@@ -74,7 +78,7 @@ class ObservableObjectMixin:
         properties, they're getting called only once, on .begin_update() and
         .end_update(), and only if there was a change to the class properties.
         """
-        setattr(self, "_setattr_impl", self._setattr_throttled)
+        self._throttled = True
 
     def end_update(self) -> None:
         """Stop throttling calls to ._after_change() method.
@@ -84,7 +88,7 @@ class ObservableObjectMixin:
         """
         if self._dirty:
             self._after_change()
-        setattr(self, "_setattr_impl", self._setattr_normal)
+        self._throttled = False
         self._dirty = False
 
     def _before_change(self) -> None:
@@ -95,6 +99,4 @@ class ObservableObjectMixin:
         self.changed.emit(ObservableObjectChangeEvent())
 
     _dirty: bool = False
-    _setattr_impl: Callable[
-        ["ObservableObjectMixin", str, Any], None
-    ] = _setattr_normal
+    _throttled: bool = False

@@ -1,4 +1,5 @@
 """Tests for the AssEventList class."""
+
 import pickle
 from copy import copy, deepcopy
 from unittest.mock import Mock
@@ -103,11 +104,11 @@ def test_ass_event_list_removal_reindex() -> None:
     del events[event2.index]
     assert event1.index == 0
     with pytest.raises(ValueError):
-        event2.index  # pylint: disable=pointless-statement
+        _ = event2.index
     assert event3.index == 1
     assert event1.number == 1
     with pytest.raises(ValueError):
-        event2.number  # pylint: disable=pointless-statement
+        _ = event2.number
     assert event3.number == 2
 
 
@@ -133,7 +134,9 @@ def test_ass_event_list_prev_next_ass_event_within_parent() -> None:
     assert event3.next is None
 
 
-def test_ass_event_list_modifying_event_emits_modification_event_in_parent() -> None:
+def test_ass_event_list_modifying_event_emits_modification_event_in_parent() -> (
+    None
+):
     """Test that modifying an event emits a modification event in the context
     of its parent list.
     """
@@ -212,7 +215,9 @@ Comment: 0,0:00:13.94,0:00:15.61,,,0,0,0,,{TIME:13941,15619}
     assert result[0].end == 15619
 
 
-def test_ass_event_list_from_ass_string_does_not_refine_time_if_too_far_away() -> None:
+def test_ass_event_list_from_ass_string_does_not_refine_time_if_too_far_away() -> (
+    None
+):
     """Test that {TIME:} tag does not refine times if bigger than one
     centisecond.
 

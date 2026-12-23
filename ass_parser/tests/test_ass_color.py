@@ -1,5 +1,4 @@
 """Tests for the AssColor class."""
-from typing import Union
 
 import pytest
 
@@ -22,7 +21,7 @@ from ass_parser import AssColor
     ],
 )
 def test_ass_color_from_ass_string(
-    source: str, expected_result: Union[type[Exception], AssColor]
+    source: str, expected_result: type[Exception] | AssColor
 ) -> None:
     """Test AssColor.from_ass_string function behavior."""
     if isinstance(expected_result, AssColor):

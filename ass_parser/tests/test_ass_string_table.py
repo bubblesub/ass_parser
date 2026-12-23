@@ -1,4 +1,5 @@
 """Tests for the AssStringTable class."""
+
 import pytest
 
 from ass_parser import AssStringTable, CorruptAssError

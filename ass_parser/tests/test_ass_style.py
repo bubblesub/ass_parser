@@ -1,4 +1,5 @@
 """Tests for the AssStyle class."""
+
 from unittest.mock import Mock
 
 from ass_parser import AssStyle

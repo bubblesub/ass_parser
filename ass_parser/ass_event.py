@@ -1,4 +1,5 @@
 """AssEvent definition."""
+
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Optional
 
@@ -30,7 +31,7 @@ class AssEvent(ObservableObjectMixin):
     is_comment: bool = False
 
     _parent: Optional["AssEventList"] = None
-    _index: Optional[int] = None
+    _index: int | None = None
     _note = ""
     _text = ""
 
@@ -168,7 +169,7 @@ class AssEvent(ObservableObjectMixin):
             key.startswith("_")
             or key == "parent"
             or getattr(self, key) == getattr(other, key)
-            for key in self.__dataclass_fields__  # type: ignore
+            for key in self.__dataclass_fields__
         )
 
 

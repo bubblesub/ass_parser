@@ -1,4 +1,5 @@
 """ASS parser main module."""
+
 from ass_parser.ass_color import AssColor
 from ass_parser.ass_event import AssEvent
 from ass_parser.ass_file import AssFile

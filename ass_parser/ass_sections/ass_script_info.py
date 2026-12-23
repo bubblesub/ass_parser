@@ -1,4 +1,5 @@
 """AssScriptInfo definition."""
+
 from ass_parser.ass_sections.ass_key_value_mapping import AssKeyValueMapping
 from ass_parser.ass_sections.const import SCRIPT_INFO_SECTION_NAME
 

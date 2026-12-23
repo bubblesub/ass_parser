@@ -1,4 +1,5 @@
 """AssStringTable definition."""
+
 from ass_parser.ass_sections.ass_base_tabular_section import (
     AssBaseTabularSection,
 )

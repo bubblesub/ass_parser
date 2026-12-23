@@ -1,7 +1,8 @@
 """ObservableMappingMixin definition."""
+
 from collections.abc import Iterable, Iterator, Mapping, MutableMapping
 from dataclasses import dataclass
-from typing import Any, TypeVar, Union, cast, overload
+from typing import Any, TypeVar, cast
 
 from ass_parser.observable import Event, Observable
 
@@ -23,7 +24,7 @@ class ObservableMappingMixin(MutableMapping[TKey, TValue]):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         """Initialize self."""
-        super().__init__(*args, **kwargs)  # type: ignore
+        super().__init__(*args, **kwargs)
         self._data: dict[TKey, TValue] = {}
 
     def __getitem__(self, key: TKey) -> TValue:
@@ -73,35 +74,23 @@ class ObservableMappingMixin(MutableMapping[TKey, TValue]):
         self._data.clear()
         self.changed.emit(ObservableMappingChangeEvent())
 
-    @overload
-    def update(
-        self, other: Mapping[TKey, TValue], /, **kwargs: TValue
-    ) -> None:
-        ...  # pragma: no cover
-
-    @overload
-    def update(
-        self, other: Iterable[tuple[TKey, TValue]] = (), /, **kwargs: TValue
-    ) -> None:
-        ...  # pragma: no cover
-
     def update(
         self,
-        other: Union[
-            Mapping[TKey, TValue], Iterable[tuple[TKey, TValue]]
-        ] = (),
+        other: Any = (),
         /,
-        **kwargs: TValue,
+        **kwargs: Any,
     ) -> None:
         """Update self with new content.
 
-        :param new_content: content to update with
+        :param other: a mapping or key-value tuples to update with
+        :param kwargs: items to update with, by string key
         """
         if isinstance(other, Mapping):
-            for key in other:
-                self._data[key] = other[key]
+            mapping = cast(Mapping[TKey, TValue], other)
+            for key in mapping:
+                self._data[key] = mapping[key]
         else:
-            for key, value in other:
+            for key, value in cast(Iterable[tuple[TKey, TValue]], other):
                 self._data[key] = value
         for key, value in kwargs.items():
             self._data[cast(TKey, key)] = value
