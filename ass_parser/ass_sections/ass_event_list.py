@@ -1,6 +1,7 @@
 """AssEventList definition."""
+
 import re
-from typing import Any, Optional
+from typing import Any
 
 from ass_parser.ass_event import AssEvent
 from ass_parser.ass_sections.ass_base_tabular_section import (
@@ -29,7 +30,7 @@ class AssEventList(
     def __init__(
         self,
         name: str = EVENTS_SECTION_NAME,
-        data: Optional[list[AssEvent]] = None,
+        data: list[AssEvent] | None = None,
     ) -> None:
         """Initialize self."""
         super().__init__(name=name)
@@ -51,20 +52,20 @@ class AssEventList(
         self, event: ObservableSequenceItemInsertionEvent[AssEvent]
     ) -> None:
         for item in event.items:
-            item._parent = self  # pylint: disable=protected-access
+            item._parent = self
         self._reindex()
 
     def _on_items_removal(
         self, event: ObservableSequenceItemRemovalEvent[AssEvent]
     ) -> None:
         for item in event.items:
-            item._parent = None  # pylint: disable=protected-access
-            item._index = None  # pylint: disable=protected-access
+            item._parent = None
+            item._index = None
         self._reindex()
 
     def _reindex(self) -> None:
         for i, item in enumerate(self._data):
-            item._index = i  # pylint: disable=protected-access
+            item._index = i
 
     def consume_ass_table_row(
         self, item_type: str, item: dict[str, str]
@@ -88,10 +89,10 @@ class AssEventList(
         start = ass_timestamp_to_ms(item["Start"])
         end = ass_timestamp_to_ms(item["End"])
 
-        # refine times down to millisecond precision using novelty {TIME:…} tag,
-        # but only if the times match the regular ASS times. This is so that
-        # subtitle times modified outside of bubblesub with editors that do not
-        # write the novelty {TIME:…} tag are not overwritten.
+        # refine times down to millisecond precision using novelty {TIME:…}
+        # tag, but only if the times match the regular ASS times. This is so
+        # that subtitle times modified outside of bubblesub with editors that
+        # do not write the novelty {TIME:…} tag are not overwritten.
         match = re.search(r"{TIME:(?P<start>-?\d+),(?P<end>-?\d+)}", text)
         if match:
             text = text[: match.start()] + text[match.end() :]
@@ -129,12 +130,11 @@ class AssEventList(
         text = own_item.text
 
         if own_item.start is not None and own_item.end is not None:
-            text = "{TIME:%d,%d}" % (own_item.start, own_item.end) + text
+            text = f"{{TIME:{own_item.start},{own_item.end}}}" + text
 
         if own_item.note:
-            text += "{NOTE:%s}" % escape_ass_tag(
-                own_item.note.replace("\n", "\\N")
-            )
+            note = escape_ass_tag(own_item.note.replace("\n", "\\N"))
+            text += f"{{NOTE:{note}}}"
 
         event_type = "Comment" if own_item.is_comment else "Dialogue"
         return event_type, {

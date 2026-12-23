@@ -1,4 +1,5 @@
 """Various ASS sections constants."""
+
 import re
 
 SECTION_HEADING_RE = re.compile(r"^\[(?P<section_name>[^\]]+)\]$")

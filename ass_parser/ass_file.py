@@ -1,4 +1,5 @@
 """AssFile definition."""
+
 from dataclasses import dataclass
 from typing import IO, Any
 

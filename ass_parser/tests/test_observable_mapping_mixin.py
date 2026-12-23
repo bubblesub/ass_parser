@@ -1,4 +1,5 @@
 """Tests for the ObservableMappingMixin class."""
+
 from unittest.mock import Mock
 
 from ass_parser.observable_mapping_mixin import ObservableMappingMixin

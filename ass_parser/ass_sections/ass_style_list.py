@@ -1,5 +1,6 @@
 """AssStyleList definition."""
-from typing import Any, Optional
+
+from typing import Any
 
 from ass_parser.ass_color import AssColor
 from ass_parser.ass_sections.ass_base_tabular_section import (
@@ -22,7 +23,7 @@ class AssStyleList(
 
     def __init__(
         self,
-        data: Optional[list[AssStyle]] = None,
+        data: list[AssStyle] | None = None,
         name: str = STYLES_SECTION_NAME,
     ) -> None:
         """Initialize self."""
@@ -33,7 +34,7 @@ class AssStyleList(
         if data:
             self.extend(data)
 
-    def get_by_name(self, name: str) -> Optional[AssStyle]:
+    def get_by_name(self, name: str) -> AssStyle | None:
         """Retrieve style by its name.
 
         :param name: name of the style to look for
@@ -56,20 +57,20 @@ class AssStyleList(
         self, event: ObservableSequenceItemInsertionEvent[AssStyle]
     ) -> None:
         for item in event.items:
-            item._parent = self  # pylint: disable=protected-access
+            item._parent = self
         self._reindex()
 
     def _on_items_removal(
         self, event: ObservableSequenceItemRemovalEvent[AssStyle]
     ) -> None:
         for item in event.items:
-            item._parent = None  # pylint: disable=protected-access
-            item._index = None  # pylint: disable=protected-access
+            item._parent = None
+            item._index = None
         self._reindex()
 
     def _reindex(self) -> None:
         for i, item in enumerate(self._data):
-            item._index = i  # pylint: disable=protected-access
+            item._index = i
 
     def consume_ass_table_row(
         self, item_type: str, item: dict[str, str]

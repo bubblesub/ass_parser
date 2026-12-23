@@ -1,4 +1,5 @@
 """AssStyle definition."""
+
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Optional
 
@@ -50,7 +51,7 @@ class AssStyle(ObservableObjectMixin):
     encoding: int = 1
 
     _parent: Optional["AssStyleList"] = None
-    _index: Optional[int] = None
+    _index: int | None = None
 
     def scale(self, factor: float) -> None:
         """Scale self by the given factor.
@@ -126,5 +127,5 @@ class AssStyle(ObservableObjectMixin):
             key.startswith("_")
             or key == "parent"
             or getattr(self, key) == getattr(other, key)
-            for key in self.__dataclass_fields__  # type: ignore
+            for key in self.__dataclass_fields__
         )

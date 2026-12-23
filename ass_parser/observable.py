@@ -1,6 +1,8 @@
 """Observable containers and objects."""
+
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Generic, Optional, Type, TypeVar, cast
+from typing import Any, Generic, TypeVar, cast
 
 TEvent = TypeVar("TEvent", bound="Event")
 
@@ -76,13 +78,13 @@ class Observable(Generic[TEvent]):
         self.public_name = ""
         self.private_name = ""
 
-    def __set_name__(self, owner: Type[object], name: str) -> None:
+    def __set_name__(self, owner: type[object], name: str) -> None:
         """Remember bound property names."""
         self.public_name = name
         self.private_name = "_" + name
 
     def __get__(
-        self, obj: object, objtype: Optional[Type[object]] = None
+        self, obj: object, objtype: type[object] | None = None
     ) -> BoundObservable[TEvent]:
         """Get a BoundObservable associated with this Observable.
 

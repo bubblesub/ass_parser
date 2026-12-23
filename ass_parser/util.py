@@ -1,7 +1,7 @@
 """Various ASS utilities."""
+
 import re
 from decimal import Decimal
-from typing import Union
 
 TIMESTAMP_RE = re.compile(r"(\d{1,2}):(\d{2}):(\d{2})[.,](\d{2,3})")
 
@@ -68,7 +68,7 @@ def ass_timestamp_to_ms(text: str) -> int:
     return milliseconds
 
 
-def smart_float(value: Union[int, float]) -> str:
+def smart_float(value: int | float) -> str:
     """Convert a float to a string but discard trailing .0.
 
     :param value: an input value

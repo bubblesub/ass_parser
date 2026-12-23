@@ -1,7 +1,8 @@
 """ObservableSequenceMixin definition."""
+
 from collections.abc import Iterable, MutableSequence
 from dataclasses import dataclass
-from typing import Any, Generic, TypeVar, Union, overload
+from typing import Any, Generic, TypeVar, overload
 
 from ass_parser.observable import Event, Observable
 
@@ -16,7 +17,7 @@ class ObservableSequenceItemRemovalEvent(Event, Generic[TItem]):
     from it.
     """
 
-    index: Union[int, slice]
+    index: int | slice
     items: list[TItem]
     is_committed: bool
 
@@ -29,7 +30,7 @@ class ObservableSequenceItemInsertionEvent(Event, Generic[TItem]):
     to it.
     """
 
-    index: Union[int, slice]
+    index: int | slice
     items: list[TItem]
     is_committed: bool
 
@@ -42,7 +43,7 @@ class ObservableSequenceItemModificationEvent(Event, Generic[TItem]):
     ObservableSequenceMixin was modified.
     """
 
-    index: Union[int, slice]
+    index: int | slice
     item: TItem
 
 
@@ -71,26 +72,22 @@ class ObservableSequenceMixin(MutableSequence[TItem]):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         """Initialize self."""
-        super().__init__(*args, **kwargs)  # type: ignore
+        super().__init__(*args, **kwargs)
         self._data: list[TItem] = []
 
     def __len__(self) -> int:
         return len(self._data)
 
     @overload
-    def __getitem__(self, index: int) -> TItem:
-        ...  # pragma: no cover
+    def __getitem__(self, index: int) -> TItem: ...  # pragma: no cover
 
     @overload
-    def __getitem__(self, index: slice) -> list[TItem]:
-        ...  # pragma: no cover
+    def __getitem__(self, index: slice) -> list[TItem]: ...  # pragma: no cover
 
-    def __getitem__(
-        self, index: Union[int, slice]
-    ) -> Union[TItem, list[TItem]]:
+    def __getitem__(self, index: int | slice) -> TItem | list[TItem]:
         return self._data[index]
 
-    def __delitem__(self, index: Union[int, slice]) -> None:
+    def __delitem__(self, index: int | slice) -> None:
         values: list[TItem]
         if isinstance(index, slice):
             values = list(self._data[index])
@@ -111,17 +108,19 @@ class ObservableSequenceMixin(MutableSequence[TItem]):
         self.changed.emit(ObservableSequenceChangeEvent())
 
     @overload
-    def __setitem__(self, index: int, value: TItem) -> None:
-        ...  # pragma: no cover
+    def __setitem__(
+        self, index: int, value: TItem
+    ) -> None: ...  # pragma: no cover
 
     @overload
-    def __setitem__(self, index: slice, value: Iterable[TItem]) -> None:
-        ...  # pragma: no cover
+    def __setitem__(
+        self, index: slice, value: Iterable[TItem]
+    ) -> None: ...  # pragma: no cover
 
     def __setitem__(
         self,
-        index: Union[int, slice],
-        value: Union[TItem, Iterable[TItem]],
+        index: int | slice,
+        value: TItem | Iterable[TItem],
     ) -> None:
         old_values: list[TItem]
         if isinstance(index, slice):

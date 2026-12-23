@@ -1,29 +1,31 @@
 """ASS file writing routines."""
+
 import io
 from pathlib import Path
-from typing import IO, Union, overload
+from typing import IO, overload
 
 from ass_parser.ass_file import AssFile
 
 
 @overload
-def write_ass(ass_file: AssFile, target: Path) -> None:
-    ...  # pragma: no cover
+def write_ass(ass_file: AssFile, target: Path) -> None: ...  # pragma: no cover
 
 
 @overload
-def write_ass(ass_file: AssFile, target: IO[str]) -> None:
-    ...  # pragma: no cover
+def write_ass(
+    ass_file: AssFile, target: IO[str]
+) -> None: ...  # pragma: no cover
 
 
 @overload
-def write_ass(ass_file: AssFile, target: None = None) -> str:
-    ...  # pragma: no cover
+def write_ass(
+    ass_file: AssFile, target: None = None
+) -> str: ...  # pragma: no cover
 
 
 def write_ass(
-    ass_file: AssFile, target: Union[Path, IO[str], None] = None
-) -> Union[str, None]:
+    ass_file: AssFile, target: Path | IO[str] | None = None
+) -> str | None:
     """Save ASS to the specified target.
 
     If target is not specified, returns the serialized ASS file as a string.

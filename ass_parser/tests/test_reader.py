@@ -1,4 +1,5 @@
 """Test reader module."""
+
 import io
 import tempfile
 from pathlib import Path

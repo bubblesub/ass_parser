@@ -1,4 +1,5 @@
 """Tests for the ObservableSequenceMixin class."""
+
 from unittest.mock import Mock
 
 import pytest

@@ -1,4 +1,5 @@
 """AssColor definition."""
+
 from typing import NamedTuple
 
 
@@ -34,8 +35,5 @@ class AssColor(NamedTuple):
         :return: text representation of self
         """
         return (
-            f"&H{self.alpha:02X}"
-            f"{self.blue:02X}"
-            f"{self.green:02X}"
-            f"{self.red:02X}"
+            f"&H{self.alpha:02X}{self.blue:02X}{self.green:02X}{self.red:02X}"
         )

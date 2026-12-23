@@ -1,4 +1,5 @@
 """Tests for the Observable class."""
+
 import pickle
 from copy import deepcopy
 from unittest.mock import Mock

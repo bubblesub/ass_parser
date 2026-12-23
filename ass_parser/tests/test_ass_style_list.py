@@ -1,5 +1,5 @@
 """Tests for the AssStyleList class."""
-# pylint: disable=line-too-long
+
 import pickle
 from copy import copy, deepcopy
 from unittest.mock import Mock
@@ -113,11 +113,13 @@ def test_ass_style_list_removal_reindex() -> None:
     del styles[style2.index]
     assert style1.index == 0
     with pytest.raises(ValueError):
-        style2.index  # pylint: disable=pointless-statement
+        _ = style2.index
     assert style3.index == 1
 
 
-def test_ass_style_list_modifying_style_emits_modification_event_in_parent() -> None:
+def test_ass_style_list_modifying_style_emits_modification_event_in_parent() -> (
+    None
+):
     """Test that modifying an style emits a modification event in the context
     of its parent list.
     """

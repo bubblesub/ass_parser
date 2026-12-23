@@ -1,4 +1,5 @@
 """Tests for the AssFile class."""
+
 from ass_parser import AssFile
 
 
