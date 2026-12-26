@@ -21,7 +21,8 @@ def unescape_ass_tag(text: str) -> str:
     :param text: text to unescape
     :return: unescaped text
     """
-    return text.replace(r"\\", "\\").replace(r"\[", "{").replace(r"\]", "}")
+    escapes = {"\\": "\\", "[": "{", "]": "}"}
+    return re.sub(r"\\([\\\[\]])", lambda m: escapes[m[1]], text)
 
 
 def ms_to_times(milliseconds: int) -> tuple[int, int, int, int]:
